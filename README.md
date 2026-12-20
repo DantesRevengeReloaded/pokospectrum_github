@@ -18,7 +18,7 @@
   <a href="https://pokospectrum.com"><img src="https://img.shields.io/badge/Live_Platform-pokospectrum.com-C6A972?style=for-the-badge&logo=googlechrome&logoColor=090B0F" alt="Live Platform" /></a>
   <a href="https://pokospectrum.com/library"><img src="https://img.shields.io/badge/Published_Library-Open_Access-10B981?style=for-the-badge" alt="Published Library" /></a>
   <a href="https://pokospectrum.com/methodology"><img src="https://img.shields.io/badge/Methodology-Open_%26_Cited-38BDF8?style=for-the-badge" alt="Methodology" /></a>
-  <a href="https://dantesrevengereloaded.github.io/pages/pokospectrum.html"><img src="https://img.shields.io/badge/Creator_Portfolio-Konstantinos_Karakostas-818CF8?style=for-the-badge" alt="Creator Portfolio" /></a>
+  <a href="https://dantesrevengereloaded.github.io/github_my_page/pages/pokospectrum.html"><img src="https://img.shields.io/badge/Creator_Portfolio-Konstantinos_L._Karakostas-818CF8?style=for-the-badge" alt="Creator Portfolio" /></a>
 </p>
 
 ---
@@ -118,12 +118,12 @@ Read the full rationale behind every architectural choice in **[`docs/tech-stack
 
 ## Creator & Contact
 
-PokoSpectrum was designed and built by **Konstantinos L. Karakostas** — Data Analyst, AI Systems Engineer, and researcher with a background in Political Science & History.
+PokoSpectrum was designed and built by **Konstantinos L. Karakostas** — AI Systems & Data Builder, Legal Operations Automation Lead, and researcher with a background in Political Science & History.
 
-- **Portfolio & Project Hub:** [dantesrevengereloaded.github.io](https://dantesrevengereloaded.github.io/) · [PokoSpectrum Hub](https://dantesrevengereloaded.github.io/pages/pokospectrum.html)
+- **Portfolio & Project Hub:** [Konstantinos L. Karakostas Portfolio](https://dantesrevengereloaded.github.io/github_my_page/) · [PokoSpectrum Hub](https://dantesrevengereloaded.github.io/github_my_page/pages/pokospectrum.html)
 - **Live Platform:** [pokospectrum.com](https://pokospectrum.com/)
 - **GitHub:** [@DantesRevengeReloaded](https://github.com/DantesRevengeReloaded)
-- **LinkedIn:** [constantinoskarakostas](https://www.linkedin.com/in/constantinoskarakostas/)
+- **LinkedIn:** [Konstantinos L. Karakostas](https://www.linkedin.com/in/constantinoskarakostas/)
 - **Research & Collaboration Inquiries:** `c.karakostas10@gmail.com`
 
 ---
