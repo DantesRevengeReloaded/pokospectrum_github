@@ -1,78 +1,50 @@
-# PokoSpectrum — System Architecture & Isolation Model
+# PokoSpectrum — System Architecture & Isolation Principles
 
-> Companion technical reference for **[pokospectrum.com](https://pokospectrum.com/)**.  
-> Production source code is maintained privately; this document details the architectural patterns, data boundaries, and orchestration principles powering the platform.
+> Public companion overview for **[pokospectrum.com](https://pokospectrum.com/)**.  
+> Internal source code, orchestration internals, schemas, and prompt pipelines are proprietary and maintained privately. This document summarizes the architectural principles and security boundaries that govern the platform.
 
 ---
 
 ## 1. Architectural Philosophy
 
-Geopolitical intelligence pipelines combine two very different operational profiles:
-1. **Heavy, bursty analytical workloads** — scraping, translation, transformer inference (DeBERTa-v3), vector embedding, and multi-turn LLM deliberation.
-2. **Fast, resilient, read-only public delivery** — serving citation-bound dispatches, search, and agent telemetry with minimal latency and strict security isolation.
+Geopolitical intelligence platforms must reconcile two fundamentally different operational profiles:
+1. **Heavy, asynchronous analytical workloads** — multi-source news ingestion, multilingual normalization, natural language verification, semantic indexing, and multi-agent deliberation.
+2. **Fast, resilient, read-only public delivery** — serving citation-bound dispatches, full-text search, and sanitized platform metrics with low latency and zero exposure to internal workflows.
 
-PokoSpectrum separates these concerns into decoupled subsystems inside a unified Python monorepo, connected through Redis-backed task queues and strict database role boundaries.
-
----
-
-## 2. Core Subsystems
-
-### 2.1 News Collector & Semantic Ingestion (`nc-api`)
-- **Multi-Source Acquisition**: Continuously ingests international news wires and syndicated RSS feeds on scheduled intervals.
-- **Normalization & Translation**: Deduplicates incoming articles, normalizes timestamps and geographic entities (ISO-3), and translates non-English reporting into a unified analytical language while preserving original publisher attribution.
-- **Vectorization & Story Clustering**: Generates 768-dimensional semantic embeddings stored in **ChromaDB** and incrementally clusters multi-outlet coverage of the same underlying event into coherent story threads before analysis begins.
-
-### 2.2 DeBERTa-v3 Intelligence Microservice (`deberta_api`)
-- Runs as a dedicated transformer microservice decoupled from the web and orchestration layers.
-- Performs **zero-shot geopolitical relevance classification** to filter out noise prior to expensive downstream LLM reasoning.
-- Executes **Natural Language Inference (NLI)** verification passes to cross-check claims against retrieved source passages.
-
-### 2.3 Perspective AI & Multi-Agent Studio (`pai-api`)
-- Orchestrates **dynamic workflow graphs** rather than static single-prompt chains.
-- Combines four core stage types:
-  1. **Observation**: Retrieves clustered news signals and semantic context from ChromaDB.
-  2. **Empirical Retrieval**: Queries parameterized, read-only PostgreSQL empirical views (macroeconomics, conflict data, governance, societal baselines).
-  3. **Dialectical Deliberation**: Runs multi-turn round-table debates among versioned, configurable analytical personas (e.g., Realist, Liberal, Constructivist, Regional/Economic specialists).
-  4. **Synthesis & Audit**: Produces a structured executive dispatch, runs automated citation-binding and editorial verification loops, and queues the result for human-in-the-loop review.
-
-### 2.4 Decoupled Task Orchestration
-- **APScheduler** acts as a lightweight dispatcher that triggers recurring ingestion, clustering, and maintenance schedules.
-- **Redis** brokers task queues and state transitions.
-- **Celery Workers** execute all heavy scraping, transformer inference, and multi-agent debate pipelines asynchronously without blocking API or UI responsiveness.
+PokoSpectrum enforces a hard architectural boundary between these two worlds through decoupled containerized services, asynchronous execution queues, and least-privilege data isolation.
 
 ---
 
-## 3. Data Flow & Editorial Lifecycle
+## 2. Logical Layers (High-Level)
 
-```mermaid
-sequenceDiagram
-    participant Feeds as Global Wires & Empirical Catalogs
-    participant NC as News Collector + DeBERTa NLI
-    participant Store as PostgreSQL + ChromaDB
-    participant Studio as Multi-Agent Studio (Celery)
-    participant HITL as Editorial Audit & Human Approval
-    participant Public as poko_public_api → pokospectrum.com
+### 2.1 Signal Acquisition & Semantic Clustering
+- Continuously ingests international news wires and syndicated feeds on scheduled intervals.
+- Deduplicates incoming reporting, harmonizes timestamps and ISO-3 geographic entities, translates non-English sources into a unified working language while preserving original attribution, and groups multi-outlet reporting into coherent event clusters.
 
-    Feeds->>NC: Ingest articles & empirical indicators
-    NC->>NC: Deduplicate, translate, NLI-filter & cluster
-    NC->>Store: Persist normalized records & 768-d embeddings
-    Studio->>Store: Retrieve story clusters & parameterized SQL indicators
-    Studio->>Studio: Multi-turn persona debate & synthesis
-    Studio->>HITL: Citation-binding check & NLI audit
-    HITL->>Store: Approve & publish to sanitized public_site views
-    Public->>Store: Read-only queries via restricted poko_public role
-```
+### 2.2 Empirical Reference Layer
+- Maintains longitudinal institutional datasets across security, macroeconomics, governance, and society under strict ingestion quality checks.
+- Exposes read-only empirical slices to analytical workflows so qualitative news coverage is always cross-checked against quantitative baselines.
+
+### 2.3 Configurable Multi-Agent Studio
+- Orchestrates structured, multi-stage analytical workflows rather than single-shot prompting:
+  1. **Context Assembly** — Pairs clustered news coverage with relevant empirical baselines.
+  2. **Multi-Perspective Deliberation** — Runs structured cross-examination across configurable analytical roles (e.g., structural, institutional, economic, and societal lenses).
+  3. **Editorial Verification & Human Approval** — Audits citation grounding and neutral tone automatically before routing drafts to a human editor for final publication approval.
+
+### 2.4 Isolated Public Publication Layer
+- Serves finished, human-approved dispatches to `pokospectrum.com` via a standalone read-only API and modern React frontend.
+- Completely decoupled from internal ingestion, model inference, and editorial queues.
 
 ---
 
-## 4. Public Isolation & Security Boundary
+## 3. Defense-in-Depth & Public Isolation Model
 
-A core engineering principle of PokoSpectrum is **defense-in-depth between the internal analytical engine and the public web portal**:
+A core engineering standard of PokoSpectrum is **strict isolation between the private analytical engine and the public web portal**:
 
-1. **Database Role Isolation**: The public API connects to PostgreSQL exclusively using a restricted read-only role (`poko_public`) with permissions scoped solely to sanitized `public_site` SQL views. Administrative tables, prompt internals, and workflow controls are inaccessible to the public surface.
-2. **Standalone Public API**: `poko_public_api` is deployed independently from internal control-plane APIs, exposing only read-only endpoints for dispatches, search, Top Stories, and sanitized agent telemetry.
-3. **Build-Time Frontend Boundary Enforcement**: The public React 19 application (`apps/public`) runs an automated import-boundary linter during every lint and build step, guaranteeing that zero administrative components, internal API routes, or backend modules can ever be imported into the public bundle.
-4. **Zero Tracking Telemetry**: The public edition operates with no invasive third-party tracking scripts.
+1. **Least-Privilege Read-Only Access**: The public delivery tier operates strictly with read-only permissions scoped exclusively to approved, sanitized public records. Internal editorial queues, analytical configurations, prompt assets, and write paths are unreachable from the public boundary.
+2. **Independent Public Service Deployment**: Public read traffic is served by a standalone service isolated from internal control planes, preventing analytical bursts from affecting reader latency.
+3. **Build-Time Frontend Boundary Enforcement**: The public web application runs automated import-boundary verification during every build step, guaranteeing that internal or administrative modules can never enter the public bundle.
+4. **Zero Invasive Telemetry**: `pokospectrum.com` operates without intrusive third-party ad or behavioral tracking scripts.
 
 ---
 
@@ -80,5 +52,5 @@ A core engineering principle of PokoSpectrum is **defense-in-depth between the i
 
 - **[README Overview](../README.md)**
 - **[Analytical Methodology](methodology.md)**
-- **[Technology Stack Reference](tech-stack.md)**
+- **[Technology Stack Overview](tech-stack.md)**
 - **[Live Platform — pokospectrum.com](https://pokospectrum.com/)**

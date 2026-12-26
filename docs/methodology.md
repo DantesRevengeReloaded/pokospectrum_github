@@ -15,7 +15,7 @@ PokoSpectrum is designed at the intersection of modern AI systems engineering an
    Qualitative headlines are cross-checked against longitudinal empirical indicators (conflict databases, macroeconomic series, governance indices, and societal baselines). Originating institutions, datasets, and news publishers are explicitly credited inside every published dispatch.
 
 3. **Peer-Review Editorial Discipline**  
-   Automated citation-binding verification, NLI consistency auditing, and human-in-the-loop editorial judgment mirror scholarly review standards before any dispatch enters the public archive.
+   Automated citation-binding verification, consistency auditing, and human-in-the-loop editorial judgment mirror scholarly review standards before any dispatch enters the public archive.
 
 ---
 
@@ -23,7 +23,7 @@ PokoSpectrum is designed at the intersection of modern AI systems engineering an
 
 | Stage | Name | What Happens |
 | :--- | :--- | :--- |
-| **01** | **Observation & Story Clustering** | Multi-outlet news reporting is ingested, translated, screened for geopolitical relevance via DeBERTa-v3 NLI, and clustered into coherent multi-source events. |
+| **01** | **Observation & Story Clustering** | Multi-outlet news reporting is ingested, translated, screened for geopolitical relevance via natural language inference, and clustered into coherent multi-source events. |
 | **02** | **Empirical Grounding** | Relevant country and regional baselines (ISO-3 harmonized) are retrieved from longitudinal datasets spanning Conflict & Security, Macroeconomics & Governance, and Societal Baselines. |
 | **03** | **Dialectical Multi-Agent Deliberation** | Configurable analytical personas (adjustable per inquiry and domain) debate competing explanations, challenge assumptions, and surface strategic trade-offs using the shared evidence pack. |
 | **04** | **Editorial Audit & Human Approval** | Automated verification gates audit claim grounding and source attribution; a human editor performs final review prior to publication on `pokospectrum.com`. |

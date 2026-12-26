@@ -16,16 +16,16 @@
 
 <p align="center">
   <a href="https://pokospectrum.com"><img src="https://img.shields.io/badge/Live_Platform-pokospectrum.com-C6A972?style=for-the-badge&logo=googlechrome&logoColor=090B0F" alt="Live Platform" /></a>
-  <a href="https://pokospectrum.com/library"><img src="https://img.shields.io/badge/Published_Library-Open_Access-10B981?style=for-the-badge" alt="Published Library" /></a>
-  <a href="https://pokospectrum.com/methodology"><img src="https://img.shields.io/badge/Methodology-Open_%26_Cited-38BDF8?style=for-the-badge" alt="Methodology" /></a>
+  <a href="https://pokospectrum.com/library"><img src="https://img.shields.io/badge/Published_Library-Open_Access-10B981?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Published Library" /></a>
+  <a href="https://pokospectrum.com/methodology"><img src="https://img.shields.io/badge/Methodology-Open_%26_Cited-38BDF8?style=for-the-badge&logo=bookstack&logoColor=090B0F" alt="Methodology" /></a>
   <a href="https://dantesrevengereloaded.github.io/github_my_page/pages/pokospectrum.html"><img src="https://img.shields.io/badge/Creator_Portfolio-Konstantinos_L._Karakostas-818CF8?style=for-the-badge" alt="Creator Portfolio" /></a>
 </p>
 
 ---
 
-> **Repository Scope — Technical Overview & Public Showcase**
+> **Repository Scope — Public Showcase & Editorial Companion**
 >
-> PokoSpectrum's production source code is maintained privately. This public repository serves as the **official technical reference, architectural overview, and methodology companion** to [**pokospectrum.com**](https://pokospectrum.com). Transparency is delivered through open architectural documentation, verifiable citations, and human-verified dispatches.
+> PokoSpectrum's production codebase, analytical orchestration engine, and data pipelines are proprietary and maintained privately. This public repository serves as the **official platform overview, methodology summary, and engineering companion** to [**pokospectrum.com**](https://pokospectrum.com). Transparency is delivered through verifiable source attribution, explicit empirical citations, and human-verified dispatches.
 
 ---
 
@@ -35,8 +35,8 @@
 | :--- | :--- |
 | 🌐 **[pokospectrum.com](https://pokospectrum.com/)** | Research prospectus, empirical knowledge scope, scholarly foundations, and roadmap |
 | 📚 **[Published Library](https://pokospectrum.com/library)** | Searchable archive of human-verified, citation-bound geopolitical & macroeconomic dispatches |
-| 🎓 **[Research Methodology](https://pokospectrum.com/methodology)** | Multi-perspective IR pluralism, 4-stage analysis lifecycle, NLI auditing, and editorial gating |
-| 🤖 **[Analytical Agents Roster](https://pokospectrum.com/agents)** | Configurable analytical agent profiles, roles, and sanitized activity telemetry |
+| 🎓 **[Research Methodology](https://pokospectrum.com/methodology)** | Multi-perspective analytical pluralism, editorial lifecycle, verification standards, and human gating |
+| 🤖 **[Analytical Agents Roster](https://pokospectrum.com/agents)** | Configurable analytical roles and sanitized public participation telemetry |
 
 ---
 
@@ -45,39 +45,22 @@
 Modern reporting moves faster than comprehension—and single-prompt AI summaries routinely flatten nuance, hallucinate statistics, or echo a single ideological frame.
 
 **PokoSpectrum** is built as a disciplined analytical instrument to counter the echo chamber:
-1. **Continuous Signal Ingestion & Clustering** — Aggregates international news wires and syndicated RSS feeds, deduplicating, translating, classifying via **DeBERTa-v3 NLI**, and clustering multi-outlet stories before reasoning begins.
+1. **Continuous Signal Ingestion & Clustering** — Aggregates international news wires and syndicated feeds, normalizing, translating, screening for geopolitical relevance, and grouping multi-outlet coverage before analysis begins.
 2. **Empirical Grounding** — Anchors qualitative reporting against **9+ longitudinal empirical data catalogs** spanning 190+ countries and territories (conflict trajectories, macroeconomic fundamentals, governance indicators, and societal baselines).
-3. **Structured Multi-Agent Deliberation** — Orchestrates configurable workflow graphs where specialized analytical personas (Realist, Liberal, Constructivist, Economic, and domain-tailored roles) debate competing hypotheses against the same empirical record.
-4. **Automated Auditing & Human-in-the-Loop Approval** — Every dispatch passes automated citation-binding and NLI verification loops followed by final human editorial approval before entering the public archive.
+3. **Structured Multi-Agent Deliberation** — Coordinates configurable analytical panels (spanning security, institutional, macroeconomic, and societal frames) that test competing hypotheses against the same empirical record.
+4. **Automated Auditing & Human-in-the-Loop Approval** — Every dispatch clears automated citation and consistency checks followed by final human editorial approval before entering the public archive.
 
 ---
 
-## High-Level System Architecture
+## Editorial Lifecycle (High-Level)
 
-```mermaid
-flowchart TB
-    subgraph S1["1. Ingestion & Semantic Indexing"]
-        NW["Global News Wires & RSS"] --> NC["News Collector Pipeline<br/>(Scrape · Deduplicate · Translate)"]
-        NC --> DEB["DeBERTa-v3 NLI Service<br/>(Zero-Shot Relevance & Verification)"]
-        DEB --> VEC["ChromaDB Vector Store<br/>(768-d Embeddings & Story Clustering)"]
-        EMP["Empirical Reference Catalogs<br/>(World Bank · UCDP · Governance · Social)"] --> PG[("PostgreSQL<br/>Relational & Empirical Views")]
-    end
+| Phase | Capability | Outcome |
+| :--- | :--- | :--- |
+| **1. Signal & Evidence** | Global wire clustering harmonized with ISO-3 empirical reference catalogs | Verified multi-source context instead of isolated headlines |
+| **2. Multi-Perspective Deliberation** | Configurable analytical panels cross-examine competing interpretations | Explicit trade-offs and blind spots surfaced side by side |
+| **3. Audit & Human Publication** | Automated citation verification followed by human editorial approval | Reliable, read-only public dispatches on `pokospectrum.com` |
 
-    subgraph S2["2. Asynchronous Orchestration & Multi-Agent Studio"]
-        SCH["APScheduler + Redis + Celery Workers"] --> PAI["Perspective AI Studio<br/>(Dynamic Workflow Graphs & Adjustable Personas)"]
-        VEC --> PAI
-        PG --> PAI
-        PAI --> AUD["Automated Citation & NLI Audit<br/>+ Human-in-the-Loop Approval"]
-    end
-
-    subgraph S3["3. Isolated Public Delivery (Read-Only)"]
-        AUD --> VIEW["Sanitized public_site SQL Views<br/>(Restricted poko_public Role)"]
-        VIEW --> PUBAPI["Standalone FastAPI Public Service"]
-        PUBAPI --> WEB["pokospectrum.com<br/>(React 19 · Vite · Tailwind CSS v4)"]
-    end
-```
-
-For a deep-dive into each subsystem, data isolation guarantees, and asynchronous orchestration, read **[`docs/architecture.md`](docs/architecture.md)**.
+For an overview of PokoSpectrum's separation-of-concerns and defense-in-depth principles, read **[`docs/architecture.md`](docs/architecture.md)**.
 
 ---
 
@@ -93,26 +76,25 @@ All originating institutions, datasets, and news publishers are explicitly credi
 
 ---
 
-## Technology Stack at a Glance
+## Core Platform Capabilities
 
-| Layer | Core Technologies | Role in Platform |
+| Layer | Representative Technologies | Design Goal |
 | :--- | :--- | :--- |
-| **Backend & Monorepo** | Python, Poetry, FastAPI, Pydantic | Modular service architecture, strict schema validation, high-throughput APIs |
-| **NLP & Verification** | DeBERTa-v3 (Transformers), Multi-Provider LLM Adapters | Zero-shot geopolitical classification, NLI claim verification, multi-agent reasoning |
-| **Orchestration** | APScheduler, Redis, Celery | Decoupled scheduling and non-blocking execution of heavy AI/NLP pipelines |
-| **Hybrid Persistence** | PostgreSQL, ChromaDB | Parameterized empirical SQL views paired with 768-d semantic vector retrieval |
-| **Public Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query | Fast, read-only editorial portal with zero tracking telemetry |
-| **Infrastructure** | Docker Compose, Caddy / Nginx, Systemd | Containerized multi-service orchestration, TLS termination, and automated backups |
+| **Backend & APIs** | Python, FastAPI, Pydantic | Typed contracts, modular services, and strict read-only public delivery |
+| **AI & NLP** | Multi-Provider LLM Adapters, Transformer Verification | Model-agnostic reasoning, relevance screening, and citation consistency checks |
+| **Data & Search** | PostgreSQL, Hybrid Semantic Indexing | ACID empirical reliability paired with cross-outlet semantic retrieval |
+| **Public Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query | Fast, read-only editorial reading experience with zero invasive tracking |
+| **Infrastructure** | Docker Compose, Reverse Proxy TLS, Automated Backups | Reproducible deployments, strict network segmentation, and operational resilience |
 
-Read the full rationale behind every architectural choice in **[`docs/tech-stack.md`](docs/tech-stack.md)**.
+Read more about PokoSpectrum's engineering choices in **[`docs/tech-stack.md`](docs/tech-stack.md)**.
 
 ---
 
 ## Documentation Index
 
-- 📐 **[System Architecture & Isolation Model](docs/architecture.md)** — Subsystem breakdown, asynchronous pipeline flow, and read-only public boundary design.
-- 🎓 **[Analytical Methodology & Editorial Standards](docs/methodology.md)** — Theoretical pluralism, empirical falsifiability, NLI auditing, and HITL governance.
-- ⚙️ **[Technology Stack Reference](docs/tech-stack.md)** — Complete stack breakdown and engineering trade-offs.
+- 📐 **[System Architecture & Isolation Principles](docs/architecture.md)** — High-level separation of analytical workloads and read-only public delivery.
+- 🎓 **[Analytical Methodology & Editorial Standards](docs/methodology.md)** — Theoretical pluralism, empirical falsifiability, verification gates, and HITL governance.
+- ⚙️ **[Technology Stack Overview](docs/tech-stack.md)** — Core engineering technologies and reliability trade-offs.
 
 ---
 
