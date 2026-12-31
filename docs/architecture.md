@@ -1,56 +1,26 @@
-# PokoSpectrum — System Architecture & Isolation Principles
+# PokoSpectrum System Architecture
 
-> Public companion overview for **[pokospectrum.com](https://pokospectrum.com/)**.  
-> Internal source code, orchestration internals, schemas, and prompt pipelines are proprietary and maintained privately. This document summarizes the architectural principles and security boundaries that govern the platform.
+PokoSpectrum separates public SSG/SSR editorial publishing, authenticated B2B subscriber tooling, and isolated internal operations across strict network, database-role, and regulatory boundaries.
 
----
+```mermaid
+flowchart TB
+    Edge["Edge Reverse Proxy (TLS / HSTS / W3C TDMRep Headers)"]
+    PublicWeb["Public SSG Web (Prerendered HTML + Zero-JS Light DOM)"]
+    PublicApi["Public SSR & Hub API (Least-Privilege Read-Only Role)"]
+    CleanRoom["PostgreSQL clean_room_commercial Schema (commercial_permitted = TRUE)"]
+    NLI["DeBERTa-v3 NLI Verification Service"]
 
-## 1. Architectural Philosophy
+    Edge --> PublicWeb
+    Edge --> PublicApi
+    PublicApi --> CleanRoom
+    CleanRoom --> NLI
+```
 
-Geopolitical intelligence platforms must reconcile two fundamentally different operational profiles:
-1. **Heavy, asynchronous analytical workloads** — multi-source news ingestion, multilingual normalization, natural language verification, semantic indexing, and multi-agent deliberation.
-2. **Fast, resilient, read-only public delivery** — serving citation-bound dispatches, full-text search, and sanitized platform metrics with low latency and zero exposure to internal workflows.
+## Security & Compliance Boundaries
 
-PokoSpectrum enforces a hard architectural boundary between these two worlds through decoupled containerized services, asynchronous execution queues, and least-privilege data isolation.
+- **Hybrid SSG/SSR Public Delivery:** Every public route (`/`, `/analysis/*`, `/konstantinos-karakostas`, `/methodology`, `/desk`, `/buckets`, `/data-ledger`, `/legal/*`) returns full visible light-DOM HTML with self-referencing canonicals and active JSON-LD for search engines and AI-citation crawlers.
+- **Database Role Isolation:** Public services connect exclusively through a restricted read-only PostgreSQL role limited to sanitized views and blind-write stored procedures, with zero access to internal operational tables or quarantined non-commercial layers.
+- **TDM & Publisher Rights Compliance:** Automated `robots.txt` and W3C TDMRep (`tdm-reservation: 1`) pre-filters govern all ingestion pipelines in compliance with EU DSM Directive Articles 4 & 15 and Greek Law 2121/1993 Articles 21B & 51B.
+- **Private Operations Isolation:** Administrative operations are strictly segregated behind edge authentication (`HTTP 401` + `X-Robots-Tag: noindex, nofollow, noarchive`) with zero public links.
 
----
-
-## 2. Logical Layers (High-Level)
-
-### 2.1 Signal Acquisition & Semantic Clustering
-- Continuously ingests international news wires and syndicated feeds on scheduled intervals.
-- Deduplicates incoming reporting, harmonizes timestamps and ISO-3 geographic entities, translates non-English sources into a unified working language while preserving original attribution, and groups multi-outlet reporting into coherent event clusters.
-
-### 2.2 Empirical Reference Layer
-- Maintains longitudinal institutional datasets across security, macroeconomics, governance, and society under strict ingestion quality checks.
-- Exposes read-only empirical slices to analytical workflows so qualitative news coverage is always cross-checked against quantitative baselines.
-
-### 2.3 Configurable Multi-Agent Studio
-- Orchestrates structured, multi-stage analytical workflows rather than single-shot prompting:
-  1. **Context Assembly** — Pairs clustered news coverage with relevant empirical baselines.
-  2. **Multi-Perspective Deliberation** — Runs structured cross-examination across configurable analytical roles (e.g., structural, institutional, economic, and societal lenses).
-  3. **Editorial Verification & Human Approval** — Audits citation grounding and neutral tone automatically before routing drafts to a human editor for final publication approval.
-
-### 2.4 Isolated Public Publication Layer
-- Serves finished, human-approved dispatches to `pokospectrum.com` via a standalone read-only API and modern React frontend.
-- Completely decoupled from internal ingestion, model inference, and editorial queues.
-
----
-
-## 3. Defense-in-Depth & Public Isolation Model
-
-A core engineering standard of PokoSpectrum is **strict isolation between the private analytical engine and the public web portal**:
-
-1. **Least-Privilege Read-Only Access**: The public delivery tier operates strictly with read-only permissions scoped exclusively to approved, sanitized public records. Internal editorial queues, analytical configurations, prompt assets, and write paths are unreachable from the public boundary.
-2. **Independent Public Service Deployment**: Public read traffic is served by a standalone service isolated from internal control planes, preventing analytical bursts from affecting reader latency.
-3. **Build-Time Frontend Boundary Enforcement**: The public web application runs automated import-boundary verification during every build step, guaranteeing that internal or administrative modules can never enter the public bundle.
-4. **Zero Invasive Telemetry**: `pokospectrum.com` operates without intrusive third-party ad or behavioral tracking scripts.
-
----
-
-## Related Links
-
-- **[README Overview](../README.md)**
-- **[Analytical Methodology](methodology.md)**
-- **[Technology Stack Overview](tech-stack.md)**
-- **[Live Platform — pokospectrum.com](https://pokospectrum.com/)**
+For licensing, verification audits, or editorial correspondence, contact `contact@pokospectrum.com`.
